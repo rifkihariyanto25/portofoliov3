@@ -11,6 +11,7 @@ module.exports = {
         "accent-blue": "#3b82f6",
         "accent-cyan": "#06b6d4",
         "text-dark": "#1e293b",
+        brand: { DEFAULT: "#1d4ed8", dark: "#1e3a8a" },
       },
     },
   },

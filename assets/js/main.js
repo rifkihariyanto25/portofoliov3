@@ -1,13 +1,6 @@
-// Initialize AOS (Animate On Scroll)
-AOS.init({
-  once: true,
-  duration: 1000,
-  easing: "ease-out-cubic",
-});
-
 // Initialize Typed.js for typing animation
 new Typed(".typing", {
-  strings: ["Tech Enthusiast", "Backend Developer", "Project Management"],
+  strings: ["Application Developer", "Web Developer", "Project Management"],
   typeSpeed: 80,
   backSpeed: 50,
   loop: true,
@@ -17,9 +10,9 @@ new Typed(".typing", {
 window.addEventListener("scroll", () => {
   const nav = document.getElementById("navbar");
   if (window.scrollY > 50) {
-    nav.classList.add("shadow-2xl");
+    nav.classList.add("shadow-md");
   } else {
-    nav.classList.remove("shadow-2xl");
+    nav.classList.remove("shadow-md");
   }
 });
 
@@ -28,6 +21,10 @@ const mobileMenuBtn = document.getElementById("mobile-menu-btn");
 const mobileMenu = document.getElementById("mobile-menu");
 mobileMenuBtn.addEventListener("click", () => {
   mobileMenu.classList.toggle("hidden");
+  mobileMenuBtn.setAttribute(
+    "aria-expanded",
+    String(!mobileMenu.classList.contains("hidden")),
+  );
 });
 
 // Close mobile menu when clicking on a link

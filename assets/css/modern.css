@@ -1,0 +1,874 @@
+/*
+ * Portofolio Rifki Aditya Hariyanto: desain asli, dimodernkan.
+ * Reading this as: portofolio pribadi backend developer untuk perekrut teknis,
+ * bahasa visual produk modern yang terang dan bersih, mempertahankan struktur
+ * dan warna ungu desain asli, dial ENERGY 2 / RHYTHM 2 / MOTION 2.
+ *
+ * Yang dipertahankan dari desain asli: urutan bagian, latar terang, ungu sebagai
+ * warna merek, foto di hero, slider teknologi, kartu proyek, linimasa, kartu
+ * keahlian, dan kontak.
+ *
+ * Yang dibuang (pola khas AI): blob animasi, mesh gradient, glow berdenyut,
+ * teks gradasi di setiap judul, gradasi ungu-biru-cyan, label uppercase di atas
+ * setiap judul, judul selalu di tengah, kartu identik dengan ikon dalam kotak
+ * berwarna, bentuk pil di semua elemen, dan animasi fade-up pada semua elemen.
+ *
+ * Alasan keputusan (R-31):
+ * - Warna: satu ungu solid #7e22ce (dari logo), tinta #18181b, abu #52525b,
+ *   latar #fafafa, kartu putih. Ungu hanya untuk aksi dan penanda penting.
+ * - Huruf: Plus Jakarta Sans, keluarga huruf yang dirancang untuk identitas
+ *   kota Jakarta. Modern, geometris, dan relevan bagi developer Indonesia.
+ * - Bentuk: radius 12 sampai 20px, garis 1px, bayangan hanya saat hover kartu
+ *   sebagai penanda elevasi.
+ * - Judul bagian rata kiri dengan tautan aksi di kanan, pola produk modern.
+ * - Keahlian: kartu backend dibuat gelap dan lebih besar karena spesialisasi utama.
+ * - Gerak: kemunculan singkat pada judul bagian saja, hover halus, slider bisa dijeda.
+ *
+ * Kontras (WCAG 2.x, dihitung): #18181b/#fafafa 16,97:1; #52525b/#fafafa 7,41:1;
+ * #7e22ce/#fafafa 6,69:1; putih/#7e22ce 6,98:1; #a1a1aa/#18181b 6,91:1;
+ * #d8b4fe/#18181b 10,02:1; #6b21a8/#f5f3ff 7,95:1.
+ */
+
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --ink: #18181b;
+  --ink-2: #52525b;
+  --line: #e4e4e7;
+  --brand: #7e22ce;
+  --brand-dark: #6b21a8;
+  --brand-soft: #f5f3ff;
+  --brand-on-dark: #d8b4fe;
+  --muted-on-dark: #a1a1aa;
+  --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+}
+
+/* ---------- Dasar ---------- */
+.site *,
+.site *::before,
+.site *::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+body.site {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+.site img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+.site a {
+  color: var(--brand);
+  text-underline-offset: 3px;
+}
+.site a:hover {
+  color: var(--brand-dark);
+}
+.site a[href],
+.site button:not(:disabled),
+.site summary,
+.site [role="button"] {
+  cursor: pointer;
+}
+.site button:disabled {
+  cursor: not-allowed;
+}
+.site :focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.on-dark :focus-visible {
+  outline-color: var(--brand-on-dark) !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--ink);
+  color: #fff !important;
+  border-radius: var(--r-sm);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+.shell {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+@media (min-width: 768px) {
+  .shell {
+    padding: 0 2rem;
+  }
+}
+
+/* ---------- Netralisasi pola lama (juga berlaku untuk kartu dari portfolio-dynamic.js) ---------- */
+.site .blob,
+.site .mesh-gradient::before,
+.site .mesh-gradient::after {
+  display: none !important;
+}
+.site .mesh-gradient {
+  background: none !important;
+}
+.site .glass {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.site .gradient-text {
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: inherit !important;
+}
+.site .gradient-border {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-lg) !important;
+  box-shadow: none !important;
+}
+.site .gradient-border::before,
+.site .gradient-border::after {
+  display: none !important;
+}
+.site .hover-lift {
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    border-color 200ms ease;
+}
+.site .hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px -14px rgba(24, 24, 27, 0.25);
+  border-color: #d4d4d8 !important;
+}
+.site #project-grid [class*="from-accent-purple"] {
+  background-image: none !important;
+  background-color: var(--brand) !important;
+  color: #fff !important;
+}
+.site #project-grid .rounded-full:not(img) {
+  border-radius: var(--r-sm) !important;
+}
+.site .animate-pulse {
+  animation: none !important;
+}
+
+/* ---------- Header ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250, 250, 250, 0.96);
+  border-bottom: 1px solid transparent;
+  transition: border-color 200ms ease;
+}
+.topbar.is-scrolled {
+  border-bottom-color: var(--line);
+}
+.topbar .shell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4.5rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: var(--ink) !important;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.brand img {
+  width: 40px;
+  height: 40px;
+}
+.nav {
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav a {
+  display: inline-block;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--r-sm);
+  color: var(--ink-2) !important;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9375rem;
+}
+.nav a:hover {
+  color: var(--ink) !important;
+  background: #f0f0f1;
+}
+.nav a[aria-current="page"] {
+  color: var(--ink) !important;
+  background: #ececee;
+}
+.nav .nav-cta a {
+  background: var(--ink);
+  color: #fff !important;
+  margin-left: 0.5rem;
+}
+.nav .nav-cta a:hover {
+  background: var(--brand);
+  color: #fff !important;
+}
+.menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.1rem;
+}
+.menu-btn:hover {
+  border-color: var(--ink);
+}
+.mobile-nav[hidden] {
+  display: none;
+}
+.mobile-nav {
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+.mobile-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 1.25rem 1.25rem;
+}
+.mobile-nav a {
+  display: block;
+  padding: 0.85rem 0.25rem;
+  color: var(--ink) !important;
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+}
+.mobile-nav li:last-child a {
+  border-bottom: 0;
+}
+.mobile-nav a[aria-current="page"] {
+  color: var(--brand) !important;
+}
+@media (min-width: 860px) {
+  .nav {
+    display: flex;
+  }
+  .menu-btn,
+  .mobile-nav {
+    display: none !important;
+  }
+}
+
+/* ---------- Tombol ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.75rem 1.3rem;
+  border-radius: var(--r-md);
+  font: 600 0.9875rem var(--font);
+  text-decoration: none !important;
+  border: 1px solid transparent;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease,
+    transform 150ms ease;
+}
+.btn-primary {
+  background: var(--brand);
+  color: #fff !important;
+}
+.btn-primary:hover {
+  background: var(--brand-dark);
+  color: #fff !important;
+}
+.btn-primary:active {
+  transform: translateY(1px);
+}
+.btn-ghost {
+  background: var(--surface);
+  color: var(--ink) !important;
+  border-color: var(--line);
+}
+.btn-ghost:hover {
+  border-color: var(--ink);
+}
+.btn-ghost:active {
+  transform: translateY(1px);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 3rem 0 4.5rem;
+}
+.hero .shell {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+  color: var(--ink-2);
+  font-weight: 500;
+  font-size: 0.9375rem;
+}
+.hero-tag img {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+}
+.hero h1 {
+  margin: 0 0 1.25rem;
+  font-weight: 800;
+  font-size: clamp(2.6rem, 6.4vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+.hero h1 .soft {
+  color: var(--brand);
+}
+.hero .lead {
+  margin: 0 0 2rem;
+  max-width: 36rem;
+  color: var(--ink-2);
+  font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+}
+.hero .lead strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.hero .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+.socials {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink) !important;
+  transition:
+    border-color 150ms ease,
+    color 150ms ease;
+}
+.socials a:hover {
+  border-color: var(--brand);
+  color: var(--brand) !important;
+}
+.hero-photo {
+  position: relative;
+  margin: 0;
+  justify-self: center;
+  width: min(100%, 380px);
+}
+.hero-photo .frame {
+  border-radius: 28px;
+  overflow: hidden;
+  background: #ececee;
+  aspect-ratio: 4 / 5;
+}
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.hero-photo figcaption {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+.hero-photo figcaption strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+@media (min-width: 960px) {
+  .hero {
+    padding: 4.5rem 0 6rem;
+  }
+  .hero .shell {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 4rem;
+  }
+  .hero-photo {
+    justify-self: end;
+  }
+}
+
+/* ---------- Bagian ---------- */
+.block {
+  padding: 4.5rem 0;
+}
+@media (min-width: 960px) {
+  .block {
+    padding: 6rem 0;
+  }
+}
+.block-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 2.5rem;
+}
+.block-head h2 {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.block-head p {
+  margin: 0.6rem 0 0;
+  color: var(--ink-2);
+  max-width: 36rem;
+}
+.block-head .head-link {
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+}
+.block-head .head-link:hover {
+  text-decoration: underline;
+}
+
+/* Teknologi */
+.stack-block {
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.stack-block .shell {
+  display: grid;
+  gap: 1.25rem;
+}
+.stack-block h2 {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  letter-spacing: 0;
+}
+.stack-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.stack-row .logo-slider-wrapper {
+  flex: 1;
+  min-width: 0;
+}
+.slider-toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+.slider-toggle:hover {
+  border-color: var(--ink);
+}
+.logo-slider.is-paused,
+.logo-slider.is-paused * {
+  animation-play-state: paused !important;
+}
+
+/* Proyek */
+.project-state {
+  color: var(--ink-2);
+  padding: 2rem 0;
+}
+
+/* Pengalaman: linimasa rel kiri */
+.exp {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+.exp::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--line);
+}
+.exp > li {
+  position: relative;
+  padding-left: 2.25rem;
+}
+.exp > li + li {
+  margin-top: 1.25rem;
+}
+.exp > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.9rem;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 3px solid var(--brand);
+}
+.exp-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 1.5rem;
+}
+@media (min-width: 768px) {
+  .exp-card {
+    padding: 1.75rem 2rem;
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 2rem;
+  }
+}
+.exp-when {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+.exp-when time {
+  color: var(--ink);
+  font-weight: 600;
+}
+.exp-when .where {
+  display: block;
+  margin-top: 0.25rem;
+}
+.exp-card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.exp-card .org {
+  margin: 0.2rem 0 0.9rem;
+  color: var(--brand);
+  font-weight: 600;
+}
+.exp-card ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--ink-2);
+}
+.exp-card ul li {
+  margin: 0.35rem 0;
+}
+.exp-card ul li::marker {
+  color: var(--brand);
+}
+
+/* Keahlian */
+.skills {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.skill {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 1.6rem;
+}
+.skill-title {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 0.6rem;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.skill-title i {
+  color: var(--brand);
+  width: 1.25em;
+  text-align: center;
+}
+.skill p {
+  margin: 0;
+  color: var(--ink-2);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 1.1rem 0 0;
+  padding: 0;
+}
+.chips li {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 0.3rem 0.65rem;
+  border-radius: 8px;
+  background: #f4f4f5;
+  color: var(--ink);
+}
+.skill.primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fafafa;
+}
+.skill.primary .skill-title {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+}
+.skill.primary .skill-title i {
+  color: var(--brand-on-dark);
+}
+.skill.primary p {
+  color: var(--muted-on-dark);
+  font-size: 1.0625rem;
+  max-width: 30rem;
+}
+.skill.primary .chips li {
+  background: #27272a;
+  color: #fafafa;
+}
+@media (min-width: 768px) {
+  .skills {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .skill.primary {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 2rem;
+    padding: 2.25rem;
+  }
+  .skill.primary .chips {
+    margin: 0;
+    justify-content: flex-end;
+  }
+}
+
+/* Kontak */
+.contact-card {
+  background: var(--ink);
+  color: #fafafa;
+  border-radius: 28px;
+  padding: 2.25rem 1.5rem;
+  display: grid;
+  gap: 2rem;
+}
+@media (min-width: 768px) {
+  .contact-card {
+    padding: 3.5rem;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: end;
+  }
+}
+.contact-card h2 {
+  margin: 0 0 0.75rem;
+  font-weight: 800;
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+.contact-card p {
+  margin: 0 0 1.75rem;
+  color: var(--muted-on-dark);
+  max-width: 30rem;
+}
+.contact-card .btn-primary {
+  background: #fafafa;
+  color: var(--ink) !important;
+}
+.contact-card .btn-primary:hover {
+  background: var(--brand-on-dark);
+}
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+.contact-list li {
+  display: grid;
+  gap: 0.15rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #27272a;
+}
+.contact-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.contact-list .k {
+  font-size: 0.8125rem;
+  color: var(--muted-on-dark);
+}
+.contact-list a,
+.contact-list .v {
+  color: #fafafa !important;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.contact-list a:hover {
+  color: var(--brand-on-dark) !important;
+  text-decoration: underline;
+}
+
+/* Footer */
+.foot {
+  padding: 2rem 0 2.5rem;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+.foot .shell {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.foot p {
+  margin: 0;
+}
+
+/* Halaman semua proyek */
+.page-hero {
+  padding: 3.5rem 0 1rem;
+}
+.page-hero h1 {
+  margin: 0 0 0.75rem;
+  font-weight: 800;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+.page-hero p {
+  margin: 0;
+  color: var(--ink-2);
+  max-width: 38rem;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.back-link:hover {
+  text-decoration: underline;
+}
+#filter-container {
+  margin: 1.5rem 0 2rem;
+}
+
+/* Gerak */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 450ms ease,
+      transform 450ms ease;
+  }
+  .js .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,173 @@
+/* Penyesuaian tema biru untuk index.html saja. Dimuat setelah main.css
+   supaya projects.html dan admin.html tidak ikut berubah. */
+/* Garis bawah nav: digeser dengan transform, bukan lebar. */
+.nav-link::after {
+  background: #1d4ed8;
+  width: 80%;
+  transform: translateX(-50%) scaleX(0);
+  transition: transform 0.25s ease;
+}
+.nav-link:hover::after {
+  width: 80%;
+  transform: translateX(-50%) scaleX(1);
+}
+.timeline-dot::after {
+  display: none;
+}
+.social-icon::before {
+  background: #1d4ed8;
+}
+.project-card::before {
+  display: none;
+}
+/* Hover kartu: naik 4px, garis tepi biru. Hanya transform yang beranimasi. */
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  border-color: #1d4ed8;
+}
+:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+/* Hero: masuk bertahap. Hanya opacity dan transform. Tanpa JavaScript
+   tetap tampil karena animasi berjalan dari CSS. */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-in {
+  animation: hero-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--d, 0) * 90ms + 100ms);
+}
+
+/* Tombol: naik 2px saat hover. Warna berganti seketika. */
+.btn-lift {
+  transition: transform 0.2s ease;
+}
+.btn-lift:hover {
+  transform: translateY(-2px);
+}
+.btn-lift:active {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-in {
+    animation: none;
+  }
+  .btn-lift,
+  .btn-lift:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Animasi scroll: fade + geser halus, hanya opacity dan translate.
+   Memakai properti translate (bukan transform) agar tidak bentrok dengan
+   efek hover kartu yang memakai transform. */
+.reveal-ready [data-aos] {
+  opacity: 0;
+  translate: 0 20px;
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms;
+}
+.reveal-ready [data-aos="fade-right"] {
+  translate: -16px 0;
+}
+.reveal-ready [data-aos="fade-left"] {
+  translate: 16px 0;
+}
+.reveal-ready [data-aos].is-visible {
+  opacity: 1;
+  translate: none;
+  transition-delay: 0ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready [data-aos] {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
+
+/* Kartu proyek dari Supabase: dirender oleh portfolio-dynamic.js yang juga
+   dipakai projects.html, jadi gayanya ditimpa di sini, hanya untuk index. */
+#project-grid .gradient-border {
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  box-shadow: none;
+}
+#project-grid .gradient-border::before {
+  display: none;
+}
+#project-grid .gradient-border:hover {
+  border-color: #1d4ed8;
+}
+#project-grid [class*="from-accent-purple"] {
+  background: none;
+  width: auto;
+  height: auto;
+}
+#project-grid .text-accent-purple {
+  color: #334155;
+}
+#project-grid .text-slate-600 {
+  color: #334155;
+}
+#project-grid .text-slate-500 {
+  color: #475569;
+}
+#project-grid span[class*="bg-gradient-to-r"] {
+  background-image: none;
+  background-color: #f1f5f9;
+  border-color: transparent;
+  color: #1e293b;
+  border-radius: 0.375rem;
+}
+.filter-btn {
+  border-radius: 0.5rem;
+}
+.filter-btn.active {
+  background: #1d4ed8;
+  color: #fff;
+}
+
+/* Tombol bahasa ID | EN */
+.lang-switch {
+  gap: 0.25rem;
+}
+.lang-btn {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #334155;
+  background: none;
+  border: 0;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+.lang-btn:hover {
+  color: #1d4ed8;
+}
+.lang-btn[aria-pressed="true"] {
+  color: #1d4ed8;
+  font-weight: 700;
+}
+.lang-sep {
+  color: #94a3b8;
+}
