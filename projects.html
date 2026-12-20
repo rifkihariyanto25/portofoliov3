@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-meta="projects">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -79,7 +79,7 @@
     <!-- Google Fonts -->
     <link
       rel="preload"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       as="style"
       onload="
         this.onload = null;
@@ -88,27 +88,18 @@
     />
     <noscript
       ><link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
         rel="stylesheet"
     /></noscript>
 
+    <!-- Cache: /assets/* di-cache setahun (netlify.toml). Naikkan ?v= pada
+         tautan CSS dan JS di bawah (dan I18N_VERSION di assets/js/i18n.js)
+         setiap kali file tersebut diubah. -->
     <!-- CSS -->
-    <link rel="stylesheet" href="./assets/css/tailwind-output.css?v=3" />
+    <link rel="stylesheet" href="./assets/css/tailwind-output.css?v=4" />
     <link rel="stylesheet" href="./assets/css/main.css" />
-
-    <!-- AOS & Font Awesome (deferred) -->
-    <link
-      rel="preload"
-      href="https://unpkg.com/aos@2.3.1/dist/aos.css"
-      as="style"
-      onload="
-        this.onload = null;
-        this.rel = 'stylesheet';
-      "
-    />
-    <noscript
-      ><link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"
-    /></noscript>
+    <link rel="stylesheet" href="./assets/css/index-theme.css?v=3" />
+    <!-- Font Awesome (deferred) -->
     <link
       rel="preload"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
@@ -125,17 +116,10 @@
     /></noscript>
   </head>
   <body class="bg-light-bg text-slate-900 overflow-x-hidden">
-    <!-- Animated Background Blobs -->
-    <div class="fixed inset-0 overflow-hidden pointer-events-none">
-      <div class="blob blob-purple"></div>
-      <div class="blob blob-blue"></div>
-      <div class="blob blob-cyan"></div>
-    </div>
-
     <!-- Navigation -->
     <nav
       id="navbar"
-      class="fixed top-0 left-0 w-full glass z-50 transition-all duration-300 px-6 sm:px-8 lg:px-24"
+      class="fixed top-0 left-0 w-full bg-white border-b border-slate-200 z-50 px-6 sm:px-8 lg:px-24"
     >
       <div class="flex justify-between items-center h-20">
         <!-- Logo -->
@@ -148,7 +132,7 @@
             <img
               src="./assets/logo.png"
               alt="Rifki Aditya Hariyanto Logo"
-              class="h-16 sm:h-14 w-auto transition-all duration-300 group-hover:scale-110"
+              class="h-16 sm:h-14 w-auto group-hover:scale-105 transition-transform duration-300"
               width="64"
               height="64"
             />
@@ -158,7 +142,9 @@
         <!-- Mobile Menu Button -->
         <button
           id="mobile-menu-btn"
-          class="mobile-menu-btn text-slate-900 text-xl md:hidden focus:outline-none"
+          class="mobile-menu-btn text-slate-900 text-xl md:hidden p-2"
+          aria-label="Menu"
+          aria-controls="mobile-menu"
         >
           <i class="fas fa-bars"></i>
         </button>
@@ -167,29 +153,63 @@
         <div id="nav-links" class="hidden md:flex items-center space-x-10">
           <a
             href="./index.html#home"
-            class="nav-link text-slate-900 hover:text-accent-purple transition duration-300 py-2 font-medium"
-            >Home</a
+            class="nav-link text-slate-900 hover:text-brand py-2 font-medium"
+            data-i18n="nav.home"
+            >Beranda</a
           >
           <a
             href="./projects.html"
-            class="nav-link text-accent-purple transition duration-300 py-2 font-medium"
-            >Projects</a
+            aria-current="page"
+            class="nav-link text-brand font-semibold py-2 font-medium"
+            data-i18n="nav.projects"
+            >Proyek</a
           >
           <a
             href="./index.html#experience"
-            class="nav-link text-slate-900 hover:text-accent-purple transition duration-300 py-2 font-medium"
-            >Experience</a
+            class="nav-link text-slate-900 hover:text-brand py-2 font-medium"
+            data-i18n="nav.experience"
+            >Pengalaman</a
           >
           <a
             href="./index.html#skill"
-            class="nav-link text-slate-900 hover:text-accent-purple transition duration-300 py-2 font-medium"
-            >Skills</a
+            class="nav-link text-slate-900 hover:text-brand py-2 font-medium"
+            data-i18n="nav.skills"
+            >Keahlian</a
           >
+          <div
+            class="lang-switch flex items-center"
+            role="group"
+            aria-label="Bahasa"
+            data-i18n-attr="aria-label:lang.group"
+          >
+            <button
+              type="button"
+              class="lang-btn"
+              data-lang="id"
+              lang="id"
+              aria-pressed="true"
+              aria-label="Bahasa Indonesia"
+            >
+              ID
+            </button>
+            <span class="lang-sep" aria-hidden="true">|</span>
+            <button
+              type="button"
+              class="lang-btn"
+              data-lang="en"
+              lang="en"
+              aria-pressed="false"
+              aria-label="English"
+            >
+              EN
+            </button>
+          </div>
           <a
             href="./index.html#kontak"
-            class="cta-btn px-7 py-3 rounded-full bg-gradient-to-r from-accent-purple to-accent-blue text-white font-semibold hover:shadow-xl hover:shadow-accent-purple/50 transition-all duration-300"
+            class="cta-btn px-7 py-3 rounded-lg bg-brand text-white font-medium hover:bg-brand-dark"
+            data-i18n="nav.contact"
           >
-            Contact Me
+            Hubungi Saya
           </a>
         </div>
       </div>
@@ -201,29 +221,63 @@
       >
         <a
           href="./index.html#home"
-          class="text-slate-900 hover:text-accent-purple transition duration-300 block py-2"
-          >Home</a
+          class="text-slate-900 hover:text-brand block py-2"
+          data-i18n="nav.home"
+          >Beranda</a
         >
         <a
           href="./projects.html"
-          class="text-accent-purple transition duration-300 block py-2 font-medium"
-          >Projects</a
+          aria-current="page"
+          class="text-brand font-semibold block py-2"
+          data-i18n="nav.projects"
+          >Proyek</a
         >
         <a
           href="./index.html#experience"
-          class="text-slate-900 hover:text-accent-purple transition duration-300 block py-2"
-          >Experience</a
+          class="text-slate-900 hover:text-brand block py-2"
+          data-i18n="nav.experience"
+          >Pengalaman</a
         >
         <a
           href="./index.html#skill"
-          class="text-slate-900 hover:text-accent-purple transition duration-300 block py-2"
-          >Skills</a
+          class="text-slate-900 hover:text-brand block py-2"
+          data-i18n="nav.skills"
+          >Keahlian</a
         >
+        <div
+          class="lang-switch flex items-center py-2"
+          role="group"
+          aria-label="Bahasa"
+          data-i18n-attr="aria-label:lang.group"
+        >
+          <button
+            type="button"
+            class="lang-btn"
+            data-lang="id"
+            lang="id"
+            aria-pressed="true"
+            aria-label="Bahasa Indonesia"
+          >
+            ID
+          </button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button
+            type="button"
+            class="lang-btn"
+            data-lang="en"
+            lang="en"
+            aria-pressed="false"
+            aria-label="English"
+          >
+            EN
+          </button>
+        </div>
         <a
           href="./index.html#kontak"
-          class="cta-btn px-7 py-3 rounded-full bg-gradient-to-r from-accent-purple to-accent-blue text-white font-semibold inline-block mt-2"
+          class="cta-btn px-7 py-3 rounded-lg bg-brand text-white font-medium inline-block mt-2"
+          data-i18n="nav.contact"
         >
-          Contact Me
+          Hubungi Saya
         </a>
       </div>
     </nav>
@@ -231,36 +285,30 @@
     <!-- Projects Section -->
     <section class="pt-32 pb-24 px-4 sm:px-8 lg:px-20 relative">
       <div class="container mx-auto">
-        <div class="text-center mb-16">
+        <div class="mb-12" data-aos="fade-up">
           <p
-            class="text-accent-purple font-medium mb-2 text-sm tracking-wider uppercase"
-            data-aos="fade-up"
+            class="text-brand font-medium mb-2 text-sm"
+            data-i18n="projects.eyebrow"
           >
-            Portfolio
+            Portofolio
           </p>
           <h1
             class="text-4xl lg:text-5xl font-bold mb-4"
-            data-aos="fade-up"
-            data-aos-delay="100"
+            data-i18n="projectsPage.title"
           >
-            <span class="gradient-text">All Projects</span>
+            Semua Proyek
           </h1>
-          <p
-            class="text-slate-600 max-w-2xl mx-auto text-lg"
-            data-aos="fade-up"
-            data-aos-delay="200"
-          >
-            Koleksi lengkap karya saya yang mencakup pengembangan backend,
-            desain UI/UX, implementasi IoT, dan dokumentasi teknis.
+          <p class="text-slate-700 max-w-2xl text-lg" data-i18n="projects.desc">
+            Proyek web, aplikasi, dan sistem informasi yang pernah saya
+            kerjakan.
           </p>
         </div>
 
         <!-- Filter Buttons (di-generate otomatis dari database) -->
         <div
           id="filter-container"
-          class="flex flex-wrap justify-center gap-3 mb-16"
+          class="flex flex-wrap justify-start gap-3 mb-12"
           data-aos="fade-up"
-          data-aos-delay="300"
         ></div>
 
         <!-- Project Grid -->
@@ -268,9 +316,9 @@
           id="project-grid"
           class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
-          <div class="col-span-full text-center text-slate-600 py-12">
+          <div class="col-span-full text-center text-slate-700 py-12">
             <i class="fas fa-spinner fa-spin text-4xl mb-4"></i>
-            <p>Memuat portfolio...</p>
+            <p data-i18n="projects.loading">Memuat portfolio...</p>
           </div>
         </div>
       </div>
@@ -299,9 +347,11 @@
                 />
               </picture>
             </div>
-            <p class="text-slate-600 text-sm max-w-xs">
-              Backend Developer & Tech Enthusiast based in Indonesia. Passionate
-              about building robust and scalable web applications.
+            <p
+              class="text-slate-700 text-sm max-w-xs"
+              data-i18n="footer.tagline"
+            >
+              Sarjana Informatika, Application &amp; Web Developer.
             </p>
           </div>
 
@@ -310,47 +360,31 @@
             <a
               href="https://github.com/rifkihariyanto25"
               target="_blank"
-              class="social-icon w-10 h-10 flex items-center justify-center border-2 border-accent-purple/30 text-accent-purple rounded-full hover:border-accent-purple hover:bg-accent-purple/10 transition duration-300"
+              class="social-icon w-10 h-10 flex items-center justify-center border-2 border-slate-300 text-slate-700 rounded-full hover:border-brand hover:text-brand"
               aria-label="GitHub"
             >
               <i class="fab fa-github"></i>
             </a>
+
             <a
-              href="https://www.linkedin.com/in/rifki-aditya-hariyanto-2662821a7/"
+              href="https://www.linkedin.com/in/rifkiadityahariyanto"
               target="_blank"
-              class="social-icon w-10 h-10 flex items-center justify-center border-2 border-accent-blue/30 text-accent-blue rounded-full hover:border-accent-blue hover:bg-accent-blue/10 transition duration-300"
+              class="social-icon w-10 h-10 flex items-center justify-center border-2 border-slate-300 text-slate-700 rounded-full hover:border-brand hover:text-brand"
               aria-label="LinkedIn"
             >
               <i class="fab fa-linkedin-in"></i>
             </a>
-            <a
-              href="https://www.youtube.com/@rifkiadityahariyanto6958"
-              target="_blank"
-              class="social-icon w-10 h-10 flex items-center justify-center border-2 border-red-500/30 text-red-500 rounded-full hover:border-red-500 hover:bg-red-500/10 transition duration-300"
-              aria-label="YouTube"
-            >
-              <i class="fab fa-youtube"></i>
-            </a>
-            <a
-              href="https://www.instagram.com/portofoliorifki"
-              target="_blank"
-              class="social-icon w-10 h-10 flex items-center justify-center border-2 border-accent-cyan/30 text-accent-cyan rounded-full hover:border-accent-cyan hover:bg-accent-cyan/10 transition duration-300"
-              aria-label="Instagram"
-            >
-              <i class="fab fa-instagram"></i>
-            </a>
           </div>
         </div>
 
+        <!-- Copyright -->
         <div class="mt-8 pt-8 border-t border-slate-200 text-center">
-          <p class="text-sm text-slate-600">
-            &copy; 2024 Rfki. Seluruh hak cipta dilindungi.
+          <p class="text-sm text-slate-700" data-i18n="footer.copy">
+            &copy; 2026 Rifki Aditya Hariyanto. Seluruh hak cipta dilindungi.
           </p>
         </div>
       </div>
     </footer>
-
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 
     <!-- Supabase JS Library -->
     <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
@@ -361,32 +395,28 @@
     <!-- Portfolio Dynamic Handler -->
     <script src="./assets/js/portfolio-dynamic.js?v=6"></script>
 
-    <!-- AOS Init + Navbar -->
-    <script>
-      AOS.init({
-        duration: 800,
-        easing: "ease-out-cubic",
-        once: true,
-      });
+    <!-- Dua bahasa dan animasi scroll -->
+    <script src="./assets/js/i18n.js?v=4"></script>
+    <script src="./assets/js/reveal.js?v=2"></script>
 
-      // Navbar scroll effect
+    <!-- Navbar -->
+    <script>
+      // Bayangan navbar saat halaman digulir
       window.addEventListener("scroll", () => {
         const nav = document.getElementById("navbar");
-        if (window.scrollY > 50) {
-          nav.classList.add("shadow-2xl");
-        } else {
-          nav.classList.remove("shadow-2xl");
-        }
+        nav.classList.toggle("shadow-md", window.scrollY > 50);
       });
 
-      // Mobile menu toggle
+      // Menu HP
       const mobileMenuBtn = document.getElementById("mobile-menu-btn");
       const mobileMenu = document.getElementById("mobile-menu");
       mobileMenuBtn.addEventListener("click", () => {
         mobileMenu.classList.toggle("hidden");
+        mobileMenuBtn.setAttribute(
+          "aria-expanded",
+          String(!mobileMenu.classList.contains("hidden")),
+        );
       });
-
-      // Close mobile menu when clicking on a link
       document
         .querySelectorAll("#mobile-menu a, #nav-links a")
         .forEach((link) => {

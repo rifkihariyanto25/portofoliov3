@@ -11,7 +11,7 @@
   // Folder /assets/* di-cache setahun oleh netlify.toml. Naikkan angka ini
   // setiap kali id.json atau en.json diubah, supaya pengunjung lama
   // mengunduh versi baru.
-  var I18N_VERSION = "3";
+  var I18N_VERSION = "4";
 
   var SUPPORTED = ["id", "en"];
   var STORAGE_KEY = "lang";
@@ -98,19 +98,23 @@
         });
     });
 
-    if (dict["meta.title"]) document.title = dict["meta.title"];
-    setMeta('meta[name="description"]', "content", dict["meta.description"]);
-    setMeta('meta[property="og:title"]', "content", dict["meta.og_title"]);
+    // Halaman selain beranda menandai <html data-meta="nama">, sehingga
+    // memakai kunci meta.nama.title dan seterusnya.
+    var page = root.getAttribute("data-meta");
+    var mp = page ? "meta." + page + "." : "meta.";
+    if (dict[mp + "title"]) document.title = dict[mp + "title"];
+    setMeta('meta[name="description"]', "content", dict[mp + "description"]);
+    setMeta('meta[property="og:title"]', "content", dict[mp + "og_title"]);
     setMeta(
       'meta[property="og:description"]',
       "content",
-      dict["meta.description"],
+      dict[mp + "description"],
     );
-    setMeta('meta[name="twitter:title"]', "content", dict["meta.og_title"]);
+    setMeta('meta[name="twitter:title"]', "content", dict[mp + "og_title"]);
     setMeta(
       'meta[name="twitter:description"]',
       "content",
-      dict["meta.description"],
+      dict[mp + "description"],
     );
     setMeta(
       'meta[property="og:locale"]',

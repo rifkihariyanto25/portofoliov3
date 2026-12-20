@@ -171,3 +171,48 @@
 .lang-sep {
   color: #94a3b8;
 }
+
+/* Kartu: bayangan tipis saat hover. Memakai pseudo-element yang hanya
+   berubah opacity, jadi tidak ada animasi box-shadow. */
+.hover-lift {
+  position: relative;
+}
+.hover-lift::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.hover-lift:hover::after,
+.hover-lift:focus-within::after {
+  opacity: 1;
+}
+.hover-lift:focus-within {
+  border-color: #1d4ed8;
+}
+
+/* Tombol filter proyek (dirender portfolio-dynamic.js): tanpa transisi warna. */
+.filter-btn {
+  transition: none;
+}
+.filter-btn:hover {
+  border-color: #1d4ed8;
+}
+.filter-btn.active:hover {
+  border-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-lift,
+  .hover-lift::after,
+  .nav-link::after {
+    transition: none;
+  }
+  .hover-lift:hover {
+    transform: none;
+  }
+}
