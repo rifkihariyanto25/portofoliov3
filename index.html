@@ -176,7 +176,7 @@
     <link rel="stylesheet" href="./assets/css/tailwind-output.css?v=4" />
     <link rel="stylesheet" href="./assets/css/slider.css?v=2" />
     <link rel="stylesheet" href="./assets/css/main.css?v=2" />
-    <link rel="stylesheet" href="./assets/css/index-theme.css?v=3" />
+    <link rel="stylesheet" href="./assets/css/index-theme.css?v=4" />
 
     <!-- Non-critical CSS (deferred) -->
     <link
@@ -364,7 +364,22 @@
       class="min-h-screen pt-32 pb-20 flex items-center relative px-4 sm:px-8 lg:px-20"
       id="home"
     >
-      <div class="container mx-auto">
+      <div class="container mx-auto relative">
+        <!-- Objek 3D dekoratif: gambar statis dulu, canvas ditambah oleh hero-3d.js bila perangkat mampu -->
+        <div
+          id="hero-3d"
+          class="hero-3d hero-in"
+          style="--d: 6"
+          aria-hidden="true"
+        >
+          <img
+            src="/assets/hero-shape.webp"
+            width="160"
+            height="160"
+            alt=""
+            decoding="async"
+          />
+        </div>
         <div
           class="flex flex-col-reverse lg:flex-row items-center justify-between gap-16"
         >
@@ -1650,5 +1665,6 @@
     <script src="./assets/js/i18n.js?v=4"></script>
     <script src="./assets/js/reveal.js?v=2"></script>
     <script src="./assets/js/main.js?v=2"></script>
+    <script src="./assets/js/hero-3d.js?v=1" defer></script>
   </body>
 </html>
