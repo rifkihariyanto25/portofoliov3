@@ -10,7 +10,7 @@
   "hero.cta_contact": "Mari Terhubung",
   "hero.github_aria": "Profil GitHub",
   "hero.linkedin_aria": "Profil LinkedIn",
-  "hero.photo_alt": "Foto Rifki Aditya Hariyanto",
+  "hero.photo_alt": "Potret Rifki Aditya Hariyanto, Application & Web Developer",
   "hero.gpa_aria": "IPK 3.77 dari 4.00",
   "hero.gpa_label": "IPK",
   "tech.eyebrow": "Teknologi",
@@ -92,8 +92,9 @@
   "contact.location_title": "Lokasi",
   "footer.tagline": "Sarjana Informatika, Application & Web Developer.",
   "footer.copy": "© 2026 Rifki Aditya Hariyanto. Seluruh hak cipta dilindungi.",
-  "meta.title": "Rifki Aditya Hariyanto | Sarjana Informatika · Application & Web Developer",
-  "meta.og_title": "Rifki Aditya Hariyanto - Sarjana Informatika, Application & Web Developer",
-  "meta.description": "Portofolio Rifki Aditya Hariyanto, Sarjana Informatika (IPK 3.77) dari Universitas Telkom Purwokerto. Application Developer dan Web Developer dengan pengalaman PHP, Laravel, MySQL, dan RESTful API.",
-  "lang.group": "Bahasa"
+  "meta.title": "Rifki Aditya Hariyanto | Application & Web Developer",
+  "meta.og_title": "Rifki Aditya Hariyanto | Application & Web Developer",
+  "meta.description": "Portofolio Rifki Aditya Hariyanto, Sarjana Informatika Universitas Telkom Purwokerto. Application Developer dan Web Developer (PHP, Laravel, MySQL).",
+  "lang.group": "Bahasa",
+  "hero.role_sr": "Sarjana Informatika · Application & Web Developer"
 }

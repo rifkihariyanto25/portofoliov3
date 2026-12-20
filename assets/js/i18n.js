@@ -11,7 +11,7 @@
   // Folder /assets/* di-cache setahun oleh netlify.toml. Naikkan angka ini
   // setiap kali id.json atau en.json diubah, supaya pengunjung lama
   // mengunduh versi baru.
-  var I18N_VERSION = "2";
+  var I18N_VERSION = "3";
 
   var SUPPORTED = ["id", "en"];
   var STORAGE_KEY = "lang";
@@ -37,8 +37,18 @@
     }
   }
 
+  // Crawler (Googlebot dan sejenisnya) merender halaman dengan bahasa browser
+  // Inggris. Supaya yang diindeks sama dengan HTML statis (Indonesia), crawler
+  // tidak dialihkan otomatis. Pengunjung biasa tidak terpengaruh.
+  function isCrawler() {
+    return /bot|crawl|spider|slurp|lighthouse|pagespeed/i.test(
+      navigator.userAgent || "",
+    );
+  }
+
   // Pilihan tersimpan lebih dulu, lalu bahasa browser. Tanpa lokasi/IP.
   function detect() {
+    if (isCrawler()) return "id";
     var saved = stored();
     if (saved) return saved;
     var nav =
@@ -89,7 +99,6 @@
     });
 
     if (dict["meta.title"]) document.title = dict["meta.title"];
-    setMeta('meta[name="title"]', "content", dict["meta.title"]);
     setMeta('meta[name="description"]', "content", dict["meta.description"]);
     setMeta('meta[property="og:title"]', "content", dict["meta.og_title"]);
     setMeta(

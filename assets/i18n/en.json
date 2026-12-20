@@ -10,7 +10,7 @@
   "hero.cta_contact": "Get in Touch",
   "hero.github_aria": "GitHub Profile",
   "hero.linkedin_aria": "LinkedIn Profile",
-  "hero.photo_alt": "Photo of Rifki Aditya Hariyanto",
+  "hero.photo_alt": "Portrait of Rifki Aditya Hariyanto, Application & Web Developer",
   "hero.gpa_aria": "GPA 3.77 out of 4.00",
   "hero.gpa_label": "GPA",
   "tech.eyebrow": "Tech Stack",
@@ -92,9 +92,9 @@
   "contact.location_title": "Location",
   "footer.tagline": "Bachelor of Informatics, Application & Web Developer.",
   "footer.copy": "© 2026 Rifki Aditya Hariyanto. All rights reserved.",
-  "meta.title": "Rifki Aditya Hariyanto | Bachelor of Informatics · Application & Web Developer",
-  "meta.og_title": "Rifki Aditya Hariyanto - Bachelor of Informatics, Application & Web Developer",
-  "meta.description": "Portfolio of Rifki Aditya Hariyanto, Bachelor of Informatics (GPA 3.77) from Telkom University Purwokerto. Application Developer and Web Developer experienced in PHP, Laravel, MySQL, and RESTful APIs.",
+  "meta.title": "Rifki Aditya Hariyanto | Application & Web Developer",
+  "meta.og_title": "Rifki Aditya Hariyanto | Application & Web Developer",
+  "meta.description": "Portfolio of Rifki Aditya Hariyanto, Informatics graduate of Telkom University Purwokerto. Application Developer and Web Developer (PHP, Laravel, MySQL).",
   "lang.group": "Language",
   "_review": {
     "hero.about": "\"Sarjana Informatika\" diterjemahkan \"Bachelor of Informatics\"; \"Universitas Telkom\" menjadi \"Telkom University\" (nama resmi Inggris).",
@@ -116,6 +116,8 @@
     "edu.univ.b2": "\"terakreditasi SINTA 4\" dibiarkan sebagai \"SINTA 4 accredited\". Terbit \"April 2027\" ditulis \"to be published in April 2027\".",
     "skills.web.desc": "\"perkuliahan\" menjadi \"academic projects\".",
     "hero.gpa_label": "IPK menjadi GPA.",
-    "exp.polytron.date": "\"November - Sekarang\" menjadi \"November - Present\"."
-  }
+    "exp.polytron.date": "\"November - Sekarang\" menjadi \"November - Present\".",
+    "hero.role_sr": "\"Sarjana Informatika\" menjadi \"Bachelor of Informatics\"."
+  },
+  "hero.role_sr": "Bachelor of Informatics · Application & Web Developer"
 }
