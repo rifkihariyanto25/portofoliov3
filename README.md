@@ -37,3 +37,7 @@ Built with HTML, Tailwind CSS, and plain JavaScript, available in Indonesian and
 - LinkedIn: https://www.linkedin.com/in/rifkiadityahariyanto
 - GitHub: https://github.com/rifkihariyanto25
 - Email: hariyantorifki25@gmail.com
+
+## License
+
+Copyright (c) 2026 Rifki Aditya Hariyanto. All rights reserved. See [LICENSE](LICENSE).
