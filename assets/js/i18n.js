@@ -11,7 +11,7 @@
   // Folder /assets/* di-cache setahun oleh netlify.toml. Naikkan angka ini
   // setiap kali id.json atau en.json diubah, supaya pengunjung lama
   // mengunduh versi baru.
-  var I18N_VERSION = "4";
+  var I18N_VERSION = "5";
 
   var SUPPORTED = ["id", "en"];
   var STORAGE_KEY = "lang";

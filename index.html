@@ -159,10 +159,10 @@
          tautan CSS dan JS di bawah (dan I18N_VERSION di assets/js/i18n.js)
          setiap kali file tersebut diubah. -->
     <!-- Tailwind CSS (built) -->
-    <link rel="stylesheet" href="./assets/css/tailwind-output.css?v=4" />
+    <link rel="stylesheet" href="./assets/css/tailwind-output.css?v=5" />
     <link rel="stylesheet" href="./assets/css/slider.css?v=2" />
     <link rel="stylesheet" href="./assets/css/main.css?v=2" />
-    <link rel="stylesheet" href="./assets/css/index-theme.css?v=4" />
+    <link rel="stylesheet" href="./assets/css/index-theme.css?v=6" />
 
     <!-- Non-critical CSS (deferred) -->
     <link
@@ -341,11 +341,7 @@
       class="min-h-screen pt-32 pb-20 flex items-center relative px-4 sm:px-8 lg:px-20"
       id="home"
     >
-      <div class="container mx-auto relative">
-        <!-- Objek 3D dekoratif: gambar statis dulu, canvas ditambah oleh hero-3d.js bila perangkat mampu -->
-        <div id="hero-3d" class="hero-3d hero-in" style="--d: 6" aria-hidden="true">
-          <img src="/assets/hero-shape.webp" width="160" height="160" alt="" decoding="async" />
-        </div>
+      <div class="container mx-auto">
         <div
           class="flex flex-col-reverse lg:flex-row items-center justify-between gap-16"
         >
@@ -423,37 +419,41 @@
             </div>
           </div>
 
-          <div
-            class="lg:w-5/12 relative hero-in"
-            style="--d: 5"
-          >
-            <div class="relative w-80 h-80 lg:w-96 lg:h-96 mx-auto">
-              <div
-                class="relative w-full h-full rounded-full overflow-hidden border-4 border-slate-200 shadow-md"
-              >
-                <picture>
-                  <source
-                    srcset="/assets/foto2-sm.webp 384w, /assets/foto2.webp 768w"
-                    sizes="(max-width: 1024px) 320px, 384px"
-                    type="image/webp"
-                  />
-                  <img
-                    src="/assets/foto2.png"
-                    alt="Potret Rifki Aditya Hariyanto, Application &amp; Web Developer"
-                    class="w-full h-full object-cover"
-                    width="768"
-                    height="1344"
-                    fetchpriority="high"
-                   data-i18n-attr="alt:hero.photo_alt"/>
-                </picture>
-              </div>
-              <div
-                class="absolute -bottom-4 -right-4 w-24 h-24 bg-brand rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-md"
-                aria-label="IPK 3.77 dari 4.00"
-               data-i18n-attr="aria-label:hero.gpa_aria">
-                <div class="text-center">
-                  <div class="text-2xl">3.77</div>
-                  <div class="text-xs" data-i18n="hero.gpa_label">IPK</div>
+          <div class="lg:w-5/12 relative">
+            <!-- Kartu ID tergantung: tali tetap diam, kartu berayun pelan (hanya transform) -->
+            <div class="id-hang hero-in" style="--d: 5">
+              <span class="id-strap" aria-hidden="true"></span>
+              <div class="id-swing">
+                <div class="id-card">
+                  <span class="id-clip" aria-hidden="true"></span>
+                  <div class="id-photo">
+                    <picture>
+                      <source
+                        srcset="/assets/foto2-sm.webp 384w, /assets/foto2.webp 768w"
+                        sizes="256px"
+                        type="image/webp"
+                      />
+                      <img
+                        src="/assets/foto2.png"
+                        alt="Potret Rifki Aditya Hariyanto, Application &amp; Web Developer"
+                        width="768"
+                        height="1344"
+                        fetchpriority="high"
+                       data-i18n-attr="alt:hero.photo_alt"/>
+                    </picture>
+                  </div>
+                  <div class="id-info" aria-hidden="true">
+                    <p class="id-name">Rifki Aditya Hariyanto</p>
+                    <p class="id-role" data-i18n="hero.card_role">Application &amp; Web Developer</p>
+                    <p class="id-school" data-i18n="hero.card_school">Universitas Telkom Purwokerto</p>
+                  </div>
+                  <div
+                    class="id-gpa"
+                    aria-label="IPK 3.77 dari 4.00"
+                   data-i18n-attr="aria-label:hero.gpa_aria">
+                    <span class="id-gpa-num">3.77</span>
+                    <span class="id-gpa-label" data-i18n="hero.gpa_label">IPK</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1357,9 +1357,8 @@
     <script src="./assets/js/slider.js?v=2"></script>
 
     <!-- Main JavaScript -->
-    <script src="./assets/js/i18n.js?v=4"></script>
+    <script src="./assets/js/i18n.js?v=5"></script>
     <script src="./assets/js/reveal.js?v=2"></script>
     <script src="./assets/js/main.js?v=2"></script>
-    <script src="./assets/js/hero-3d.js?v=1" defer></script>
   </body>
 </html>
