@@ -241,9 +241,11 @@
   background: #1d4ed8;
   z-index: 0;
 }
-.id-swing,
-.id-card {
+.id-swing {
   transform-origin: 50% 0;
+}
+.id-card {
+  transform-origin: 50% -1.75rem; /* berputar di kaitan klip */
 }
 .id-swing {
   position: relative;
@@ -378,4 +380,21 @@
   #project-grid .project-card:hover {
     transform: perspective(900px) translateY(-4px) rotateX(2deg) rotateY(-3deg);
   }
+}
+
+/* Kartu ID bisa ditarik (aktif bila id-card.js berjalan) */
+.id-hang.is-live .id-card {
+  cursor: grab;
+  touch-action: pan-y; /* gulir vertikal halaman tetap jalan di HP */
+  user-select: none;
+  -webkit-user-select: none;
+}
+.id-hang.is-drag .id-card {
+  cursor: grabbing;
+}
+.id-hang.is-live .id-card:hover {
+  animation: none;
+}
+.id-photo img {
+  pointer-events: none;
 }
