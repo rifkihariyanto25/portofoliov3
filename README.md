@@ -1,246 +1,119 @@
-# 🚀 Rifki Aditya Hariyanto - Portfolio Website
+# Portofolio Rifki Aditya Hariyanto
 
-Portfolio website modern dengan animasi scroll yang smooth dan SEO-optimized. Dibangun dengan HTML, CSS (Tailwind CSS), dan JavaScript vanilla.
+Situs portofolio pribadi: https://rifkihariyanto.my.id/
 
-## ✨ Fitur
+Situs satu halaman (hero, tentang, proyek, pengalaman, pendidikan, keahlian, kontak) plus halaman semua proyek. Isi mengikuti CV, tersedia dalam bahasa Indonesia dan Inggris. Dibangun tanpa framework: HTML, Tailwind CSS, dan JavaScript biasa. Kartu proyek diambil dari Supabase.
 
-- ✅ **Fully Responsive** - Mobile, tablet, dan desktop friendly
-- ✅ **SEO Optimized** - Meta tags lengkap, structured data (JSON-LD), sitemap
-- ✅ **Smooth Scroll Animations** - Parallax effects, fade-in, zoom, slide animations
-- ✅ **Dynamic Content** - Portfolio projects dari Supabase
-- ✅ **Modern UI/UX** - Gradient effects, glass morphism, hover animations
-- ✅ **Fast Loading** - Optimized assets dan CDN ready
-- ✅ **Admin Dashboard** - Manage portfolio projects dengan Supabase
+## Fitur
 
-## 🎨 Animasi yang Tersedia
+- Responsif untuk HP, tablet, dan desktop.
+- Dua bahasa (ID | EN): tombol di navbar, pilihan disimpan di `localStorage`, bahasa awal mengikuti bahasa browser. Judul halaman dan meta ikut berganti.
+- Kartu proyek dinamis dari Supabase, dengan filter kategori (halaman `projects.html`).
+- Animasi scroll dengan `IntersectionObserver` (`reveal.js`), hanya memakai `transform` dan `opacity`, dan mati saat `prefers-reduced-motion` aktif.
+- Kartu ID di hero yang berayun pelan, dan efek tilt halus pada kartu keahlian dan proyek (CSS saja).
+- SEO: meta, Open Graph, Twitter Card, JSON-LD (Person dan WebSite), `sitemap.xml`, `robots.txt`.
+- Panel admin untuk mengelola proyek (`admin.html`).
 
-1. **Scroll Animations**
+## Teknologi
 
-   - Fade Up, Left, Right
-   - Zoom In
-   - Rotate
-   - Stagger Effects
+| Bagian | Yang dipakai |
+|---|---|
+| Tampilan | HTML, Tailwind CSS 3.4, `assets/css/index-theme.css` untuk tema |
+| Skrip | JavaScript biasa, tanpa framework |
+| Data proyek | Supabase (tabel `portfolios`) |
+| Hosting | Netlify (situs statis, tanpa build di server) |
+| Font dan ikon | Inter, Font Awesome (dari CDN) |
 
-2. **Parallax Effects**
+## Menjalankan di komputer
 
-   - Background blobs
-   - Hero section
+Situs ini statis, jadi cukup disajikan lewat server lokal.
 
-3. **Hover Animations**
-   - Lift effect pada cards
-   - Icon scaling
-   - Gradient borders
+```bash
+git clone https://github.com/rifkihariyanto25/portofoliov3.git
+cd portofoliov3
+npm install            # hanya untuk Tailwind
+python3 -m http.server 8000
+```
 
-## 📦 Struktur Project
+Buka http://localhost:8000. Kartu proyek butuh koneksi internet karena datanya dari Supabase.
+
+### Mengubah gaya (Tailwind)
+
+Netlify tidak menjalankan build, jadi file hasil build harus ikut di-commit.
+
+```bash
+npm run build:css      # sekali build
+npm run watch:css      # otomatis saat file berubah
+```
+
+Setelah `assets/css/tailwind-output.css` atau file aset lain berubah, naikkan nomor `?v=` pada tautan di `index.html` dan `projects.html`. Folder `/assets/*` di-cache 1 tahun (lihat `netlify.toml`), jadi tanpa nomor baru, pengunjung bisa tetap melihat versi lama.
+
+## Struktur folder
 
 ```
 portofoliov3/
-├── index.html              # Homepage
-├── admin.html              # Admin dashboard (Total Projects only)
+├── index.html              # Halaman utama
+├── projects.html           # Semua proyek (dari Supabase, dengan filter)
+├── admin.html              # Panel admin proyek
 ├── assets/
-│   └── js/
-│       ├── portfolio-dynamic.js    # Portfolio loader
-│       └── supabase-config.js      # Supabase configuration
-├── Rifki Aditya Hariyanto_Foto.jpg
-├── blob-scene-haikei.svg
-├── netlify.toml            # Netlify configuration
-├── _redirects              # Netlify redirects
-├── robots.txt              # SEO robots file
-└── sitemap.xml             # SEO sitemap
+│   ├── css/
+│   │   ├── tailwind-input.css      # Sumber Tailwind
+│   │   ├── tailwind-output.css     # Hasil build (di-commit)
+│   │   ├── index-theme.css         # Tema biru, hover, animasi, kartu ID
+│   │   ├── main.css, slider.css    # Gaya lama yang masih dipakai halaman tertentu
+│   │   └── modern.css              # Tidak dipakai
+│   ├── js/
+│   │   ├── i18n.js                 # Pergantian bahasa ID | EN
+│   │   ├── reveal.js               # Animasi scroll
+│   │   ├── main.js                 # Navbar, menu HP, teks mengetik
+│   │   ├── slider.js               # Slider logo teknologi
+│   │   ├── portfolio-dynamic.js    # Memuat kartu proyek dari Supabase
+│   │   ├── supabase-config.js      # Konfigurasi Supabase
+│   │   └── hero-3d.js              # Tidak dipakai lagi (boleh dihapus)
+│   ├── i18n/
+│   │   ├── id.json                 # Teks bahasa Indonesia
+│   │   └── en.json                 # Teks bahasa Inggris
+│   ├── vendor/                     # Three.js, tidak dipakai lagi (boleh dihapus)
+│   └── *.webp, *.png, *.jpg        # Foto, logo, favicon, gambar OG
+├── .github/workflows/
+│   └── supabase-keepalive.yml      # Menjaga Supabase tidak di-pause
+├── netlify.toml            # Header dan cache
+├── _redirects              # Aturan redirect Netlify
+├── robots.txt, sitemap.xml # SEO
+├── google85d2c4d9abf80376.html  # Verifikasi Google Search Console
+├── tailwind.config.js
+└── package.json
 ```
 
-## 🚀 Deploy ke Netlify
+## Menambah atau mengubah teks
 
-### Metode 1: Drag & Drop (Paling Mudah)
+Teks tetap di halaman diberi atribut `data-i18n="kunci"` di HTML. Isinya ada di `assets/i18n/id.json` dan `assets/i18n/en.json`. HTML sendiri memuat teks bahasa Indonesia sebagai acuan SEO.
 
-1. Buka [Netlify Drop](https://app.netlify.com/drop)
-2. Drag folder project ke area upload
-3. Tunggu proses deploy selesai
-4. Domain otomatis: `random-name-123.netlify.app`
+1. Ubah teks di kedua file JSON dengan kunci yang sama.
+2. Naikkan `I18N_VERSION` di `assets/js/i18n.js` dan nomor `?v=` pada `i18n.js` di HTML.
 
-### Metode 2: Git Deploy (Recommended)
+Teks yang dibuat oleh `portfolio-dynamic.js` (misalnya "Memuat portfolio...", nama kategori, tanggal) belum ikut berganti bahasa.
 
-1. **Push ke GitHub**
+## Data proyek (Supabase)
 
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit"
-   git branch -M main
-   git remote add origin https://github.com/USERNAME/REPO-NAME.git
-   git push -u origin main
-   ```
+Kartu proyek dibaca dari tabel `portfolios` dengan kolom `title`, `description`, `category` (dipisah koma), `date`, dan `icon` (kelas Font Awesome). Proyek ditambah atau diubah lewat `admin.html` atau langsung di dasbor Supabase. URL dan kunci publik (anon) ada di `assets/js/supabase-config.js`.
 
-2. **Connect ke Netlify**
+### Supaya Supabase tidak di-pause
 
-   - Login ke [Netlify](https://app.netlify.com)
-   - Klik "Add new site" → "Import an existing project"
-   - Pilih GitHub dan authorize
-   - Pilih repository kamu
-   - Settings:
-     - Build command: (kosongkan)
-     - Publish directory: `.`
-   - Klik "Deploy site"
+Proyek Supabase paket gratis di-pause setelah 7 hari tanpa aktivitas. Workflow `.github/workflows/supabase-keepalive.yml` membaca satu baris dari `portfolios` setiap 3 hari. Pasang dua secret di Settings, Secrets and variables, Actions: `SUPABASE_URL` dan `SUPABASE_ANON_KEY`. Setelah itu jalankan workflow sekali dari tab Actions, hasil yang benar adalah `HTTP 200`.
 
-3. **Custom Domain (Opsional)**
-   - Di Netlify dashboard → Domain Settings
-   - Klik "Add custom domain"
-   - Follow instruksi untuk setup DNS
+## Deploy (Netlify)
 
-### Metode 3: Netlify CLI
+1. Hubungkan repositori ini ke Netlify.
+2. Build command kosong, publish directory `.` (sudah diatur di `netlify.toml`).
+3. Setiap push ke `main` otomatis di-deploy.
+4. Domain utama: `rifkihariyanto.my.id`.
 
-```bash
-# Install Netlify CLI
-npm install -g netlify-cli
+## Setelah mengganti domain atau isi
 
-# Login
-netlify login
+- Perbarui `canonical`, `og:url`, `og:image`, dan JSON-LD di `index.html` dan `projects.html`, serta `sitemap.xml` dan baris `Sitemap` di `robots.txt`.
+- Di Google Search Console, verifikasi properti domain dan kirim ulang `sitemap.xml`.
 
-# Deploy
-cd portofoliov3
-netlify deploy --prod
-```
+## Lisensi
 
-## 🔧 Setelah Deploy - Update URLs
-
-Setelah mendapat domain dari Netlify, ganti URL di file-file berikut:
-
-### 1. index.html (Line 18-43)
-
-```html
-<!-- Ganti semua http://127.0.0.1:5501 dengan domain baru -->
-<link rel="canonical" href="https://DOMAIN-KAMU.netlify.app/" />
-<meta property="og:url" content="https://DOMAIN-KAMU.netlify.app/" />
-<meta
-  property="og:image"
-  content="https://DOMAIN-KAMU.netlify.app/Rifki%20Aditya%20Hariyanto_Foto.jpg"
-/>
-<!-- dst... -->
-```
-
-### 2. robots.txt
-
-```
-Sitemap: https://DOMAIN-KAMU.netlify.app/sitemap.xml
-```
-
-### 3. sitemap.xml
-
-```xml
-<!-- Ganti semua GANTI-DOMAIN-KAMU dengan domain baru -->
-<loc>https://DOMAIN-KAMU.netlify.app/</loc>
-```
-
-## 📊 SEO Checklist
-
-- ✅ Meta tags (title, description, keywords)
-- ✅ Open Graph tags (Facebook/LinkedIn sharing)
-- ✅ Twitter Card tags
-- ✅ JSON-LD structured data
-- ✅ Canonical URLs
-- ✅ robots.txt
-- ✅ sitemap.xml
-- ✅ Alt text pada images
-- ✅ Semantic HTML5
-- ✅ Mobile responsive
-- ✅ Fast loading (CDN)
-
-## 🔐 Security Headers (Sudah dikonfigurasi di netlify.toml)
-
-- X-Frame-Options: DENY
-- X-XSS-Protection: 1; mode=block
-- X-Content-Type-Options: nosniff
-- Referrer-Policy: strict-origin-when-cross-origin
-
-## 📈 Submit ke Search Engines
-
-### Google Search Console
-
-1. Buka [Google Search Console](https://search.google.com/search-console)
-2. Tambahkan property dengan domain kamu
-3. Verify ownership (via HTML tag atau DNS)
-4. Submit sitemap: `https://DOMAIN-KAMU.netlify.app/sitemap.xml`
-
-### Bing Webmaster Tools
-
-1. Buka [Bing Webmaster](https://www.bing.com/webmasters)
-2. Add site
-3. Submit sitemap
-
-## 🎯 Performance Tips
-
-1. **Images**: Compress images sebelum upload (gunakan TinyPNG)
-2. **CDN**: Netlify sudah include global CDN
-3. **Caching**: Sudah dikonfigurasi di netlify.toml
-4. **Lazy Loading**: Implementasi native lazy loading untuk images
-
-## 🛠️ Tech Stack
-
-- HTML5
-- CSS3 (Tailwind CSS via CDN)
-- JavaScript (Vanilla)
-- Supabase (Backend as a Service)
-- Font Awesome Icons
-- Google Fonts (Inter)
-
-## 📱 Browser Support
-
-- Chrome ✅
-- Firefox ✅
-- Safari ✅
-- Edge ✅
-- Opera ✅
-
-## 📝 Custom Domain Setup (Opsional)
-
-Jika punya domain sendiri (misal: rifkiaditya.com):
-
-1. **Di Netlify**:
-
-   - Domain settings → Add custom domain
-   - Tambahkan domain kamu
-
-2. **Di Domain Provider** (Niagahoster, Namecheap, dll):
-
-   - Tambah DNS Record:
-
-     ```
-     Type: A
-     Name: @
-     Value: 75.2.60.5 (Netlify IP)
-
-     Type: CNAME
-     Name: www
-     Value: your-site.netlify.app
-     ```
-
-3. **Enable HTTPS**: Netlify otomatis provide SSL certificate gratis
-
-## 🎨 Customization
-
-### Warna
-
-Edit di Tailwind config atau CSS variables untuk ganti color scheme.
-
-### Animasi
-
-Semua animasi ada di CSS section "SCROLL ANIMATIONS" (line ~287-370 di index.html)
-
-### Content
-
-Portfolio projects diambil dari Supabase. Update via admin dashboard di `/admin.html`
-
-## 📞 Support
-
-Jika ada masalah atau pertanyaan:
-
-- Email: hariyantorifki25@gmail.com
-- LinkedIn: [Rifki Aditya Hariyanto](https://www.linkedin.com/in/rifki-aditya-hariyanto-2662821a7/)
-
-## 📄 License
-
-© 2026 Rifki Aditya Hariyanto. All rights reserved.
-
----
-
-**Happy Deploying! 🚀**
+ISC (lihat `package.json`). Foto, logo, dan isi CV adalah milik Rifki Aditya Hariyanto.
