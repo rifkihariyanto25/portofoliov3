@@ -1,0 +1,29 @@
+# Menjaga proyek Supabase (paket gratis) agar tidak di-pause karena tidak aktif.
+# Supabase mem-pause proyek gratis setelah 7 hari aktivitas rendah.
+# Workflow ini ada di repositori website. Ia membaca satu baris dari tabel portfolios setiap 3 hari.
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: "17 3 */3 * *" # 03:17 UTC, setiap 3 hari (waktu acak agar tidak bentrok jam sibuk)
+  workflow_dispatch: {} # bisa dijalankan manual dari tab Actions
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Query Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          set -euo pipefail
+          code=$(curl -sS -o /tmp/out.json -w "%{http_code}" \
+            "$SUPABASE_URL/rest/v1/portfolios?select=id&limit=1" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY")
+          echo "HTTP $code"
+          test "$code" = "200"
